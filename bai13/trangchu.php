@@ -6,14 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>
-        Trang chu
-    </h1>
-    <?php
-        session_start();
-        if(!isset($_SESSION['dangnhap'])){
-            header("Location: dangnhap.php");
-        }
-    ?>
+    <h1>Trang chủ</h1>
+    <b>đây là trang chủ nhé</b>
 </body>
 </html>

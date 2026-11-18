@@ -1,26 +1,52 @@
-<?php
-session_start();
-$_SESSION['Name']="user";
-echo "Session Name: ".$_SESSION['Name'];
-// cookieName: Tên cookie	Tên định danh của cookie (ví dụ: "user", "theme").  
-    // sẽ dùng tên này để gọi lại cookie bằng lệnh $_COOKIE[$cookieName].
-    // $cookieValue: Giá trị cookie	Nội dung dữ liệu  muốn lưu trữ (ví dụ: "JohnDoe", "dark_mode").
-    //  Giá trị này được lưu dưới dạng chuỗi (string).
-    //  time() + 86400:	Thời gian hết hạn. Xác định thời điểm cookie tự động xóa. 
-    // time() lấy thời gian hiện tại tính bằng giây, cộng thêm 86400 giây (tương đương 24 giờ hoặc 1 ngày). 
-    // Nếu không đặt tham số này, cookie sẽ mất ngay khi đóng trình duyệt.
-    // "/":	Đường dẫn áp dụng	Đường dẫn trên máy chủ mà cookie có hiệu lực. 
-    // Dấu gạch chéo / nghĩa là cookie này sẽ có tác dụng trên toàn bộ trang web (tất cả các thư mục và trang con).
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
 
-//2.Cookie
-$cookieName="user";
-$cookieValue="kien";
-
-setcookie($cookieName,$cookieValue,time()+86400,"/");
-if(isset($_COOKIE[$cookieName])){
-    echo "cookie da ton tai";
-
-}else{
-    echo "cookie chua duoc thiet lap";
-}
-?>
+</style>
+<body>
+    <h1>
+        Trang chu
+    </h1>
+    <?php
+        session_start();
+        if(!isset($_SESSION['dangnhap'])&&$_SESSION['dangnhap']=="thanhcong"){
+            header("Location: dangnhap.php");
+        }
+        include 'connect.php';
+    ?>
+    <header>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.php?page_layout=trangchu">Trang chủ</li>
+            <li><a href="index.php?page_layout=taikhoan">Tài khoản</li>
+            <li><a href="index.php?page_layout=danhmuc">Danh mục</li>
+            <li><a href="index.php?page_layout=phim">Phim</li>
+        </ul>
+    </nav>
+    </header>
+    <?php
+        if(isset($_GET['page_layout'])){
+            $page=$_GET['page_layout'];
+            switch($page){
+                case 'trangchu':
+                    include 'trangchu.php';
+                    break;
+                case 'taikhoan':
+                    include 'taikhoan.php';
+                    break;
+                case 'danhmuc':
+                    include 'danhmuc.php';
+                    break;
+                case 'phim':
+                    include 'phim.php';
+                    break;
+            }
+        }
+    ?>
+</body>
+</html>

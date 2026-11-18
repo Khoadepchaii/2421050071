@@ -45,13 +45,21 @@
             </form>
     </div>
     <?php
+    //sử dụng include để kết nối 2 file php
+        include 'connect.php';
+        session_start();
         if(isset($_POST["tendangnhap"]) && isset($_POST["matkhau"])){
             $tendangnhap=$_POST["tendangnhap"];
             $matkhau=$_POST["matkhau"];
-            if($tendangnhap=="admin" && $matkhau=="123"){
-                session_start();
+            
+            $sql="SELECT * FROM nguoi_dung WHERE ten_dang_nhap='$tendangnhap' and mat_khau='$matkhau'";
+
+            $result =mysqli_query($conn,$sql);
+
+            if(mysqli_num_rows($result)>0){
+              
                 $_SESSION['dangnhap']="thanhcong";
-                header("location:trangchu.php");
+                header("location:index.php");
             }
             else{
                 echo "tên đăng nhập hoặc mật khẩu khong đúng nhé";
