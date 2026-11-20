@@ -6,15 +6,34 @@
     <title>Document</title>
 </head>
 <style>
+    nav{
+        background-color: black;
+        padding: 10px;
+    }
+    ul{
+        display:flex;
+        gap:30px;
+    }
+    li{
+        list-style: none;
+  
 
+    }
+    a{
+      text-decoration: none;
+        color: white;
+        font-size: 20px;
+
+
+    }
 </style>
 <body>
     <h1>
-        Trang chu
+        Trang chủ
     </h1>
     <?php
         session_start();
-        if(!isset($_SESSION['dangnhap'])&&$_SESSION['dangnhap']=="thanhcong"){
+        if(!isset($_SESSION['dangnhap'])&& isset($POST['thanhcong'])){
             header("Location: dangnhap.php");
         }
         include 'connect.php';
@@ -22,10 +41,10 @@
     <header>
     <nav>
         <ul class="menu">
-            <li><a href="index.php?page_layout=trangchu">Trang chủ</li>
-            <li><a href="index.php?page_layout=taikhoan">Tài khoản</li>
-            <li><a href="index.php?page_layout=danhmuc">Danh mục</li>
-            <li><a href="index.php?page_layout=phim">Phim</li>
+            <li><a href="index.php?page_layout=trangchu">Trang chủ </a></li>
+            <li><a href="index.php?page_layout=taikhoan">Tài khoản</a></li>
+            <li><a href="index.php?page_layout=danhmuc">Danh mục</a></li>
+            <li><a href="index.php?page_layout=phim">Phim</a></li>
         </ul>
     </nav>
     </header>
@@ -44,6 +63,15 @@
                     break;
                 case 'phim':
                     include 'phim.php';
+                    break;
+                case 'themtaikhoan':
+                    include 'themtaikhoan.php';
+                    break;
+                case 'capnhattaikhoan':
+                    include 'capnhattaikhoan.php';
+                    break;
+                case 'xoataikhoan':
+                    include 'xoataikhoan.php';
                     break;
             }
         }
