@@ -1,3 +1,12 @@
+<?php
+    $id=$_GET['id'];
+    $sql="select * from phim where id='$id'"
+    
+
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +15,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Danh mục</h1>
-    <b>đây là danh mục nhé</b>
+    <h1><?php echo $phim['ten_phim']?></h1>;
 </body>
 </html>

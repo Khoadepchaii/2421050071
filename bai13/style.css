@@ -1,0 +1,138 @@
+body {
+    background-color: #2F2C38;
+    color: white;
+}
+.banner-img {
+    width: 95%;
+    height: 550px;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+.danh-muc {}
+
+.danh-sach-muc {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+}
+
+.avata-anh {
+    margin-left: auto;
+}
+
+.chuc-nang {}
+
+
+.avata {
+    width: 50px;
+    border-radius: 15px;
+}
+
+.lien-ket-muc {
+    text-decoration: none;
+    color: #DBDBDD;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.muc {
+    padding: 15px;
+    border-radius: 25px;
+
+}
+
+.muc:hover {
+    background-color: gray;
+}
+
+.logo {
+    width: 50px;
+}
+
+.dang-chon {
+    background-color: #4E4B52;
+}
+
+.banner {
+    width: 95%;
+    height: 500px;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.danh-sach-the-loai {
+    width: 95%;
+    margin: 20px auto 0;
+}
+
+.the-loai {
+    margin: 20px;
+}
+.danh-sach-phim {
+    width: 100%;
+    overflow-x: auto; /* Chỉ cuộn ngang bên trong hàng phim, không tràn cả trang */
+}
+.phim {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0;
+}
+.phim::-webkit-scrollbar { height: 6px; }
+.phim:hover::-webkit-scrollbar-thumb { background: #555; border-radius: 10px; }
+.phim-poster {
+    width: 220px; /* Khống chế chiều rộng cố định để ảnh chụp màn hình 1080p không bị phình to */
+    height: 130px; /* Hoặc để height: auto; nếu bạn dùng poster đứng */
+    object-fit: cover; /* Giúp ảnh không bị méo khi ép kích thước */
+    border-radius: 10px;
+}
+
+.phim-poster:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+}
+
+.anh-nhan-vat {
+    display: flex;
+    justify-content: space-between;
+}
+
+.nv {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+}
+
+.tt {
+    list-style: none;
+}
+
+.font-chu {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #808080;
+}
+
+.tre-em {
+    display: flex;
+    justify-content: end;
+}
+
+.tre-em img {
+    width: 65px;
+}

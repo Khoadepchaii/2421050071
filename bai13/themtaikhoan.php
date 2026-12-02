@@ -4,31 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <style>
-        h1{}
-        .khoi{
-            border: 1px solid black;
-            border-radius: 10px;
-            width: 250px;
-            margin: 20vh auto;
-            background-color: antiquewhite;
-        }
-        .i-text input{
-            padding: 5px 0;
-            margin: 10px 0;
-            width: 100%;
-        }
-        button{
-            padding: 5px 0;
-            width: 100%;
-        }
-        form{
-            padding: 10px;
-        }
-        h1{
-            margin: 5px 0;
-        }
-    </style>
 </head>
 <body>
     <h1>Thêm tài khoản</h1>
@@ -55,7 +30,7 @@
             <input type="radio" name="gioitinh" id="" value="1" checked> Nam
             <input type="radio" name="gioitinh" id="" value="0"> Nữ
         </div>
-        <button>Thêm</button>
+        <button type="submit">Thêm</button>
     </form>
 
     <?php
@@ -89,7 +64,7 @@
                 $result=mysqli_query($conn,$sql);
 
                 if($result){
-                    header("location:index index.php?page_layout=taikhoan");
+                    header("location:index.php?page_layout=taikhoan");
                 }
                 else{
                     echo "thêm người dùng thất bại nhé";

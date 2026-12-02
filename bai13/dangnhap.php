@@ -30,11 +30,11 @@
             <h1>Đăng nhập</h1>
             <form action="dangnhap.php" method="POST" >
                 <div class="">
-                    <p><b>Đăng Nhập</b></p>
+                    <p><b>Tên đăng nhập</b></p>
                     <input type="text" name="tendangnhap" id="" placeholder="ten dang nhap">
                 </div>
                 <div class="">
-                    <p><b>Mật Khẩu</b></p>
+                    <p><b>Mật khẩu</b></p>
                     <input type="password" name="matkhau" id="" placeholder="mat khau">
                 </div>
                 <div class="">

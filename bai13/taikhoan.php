@@ -12,9 +12,9 @@
     
 </head>
 <body>
-    <h1>tài khoản</h1>
+    <h1>Tài khoản</h1>
     <div>
-        <a href="index.php?page_layout=themtaikhoan">them tai khoan</a>
+        <a class="btn-them" href="index.php?page_layout=themtaikhoan">Thêm tài khoản</a>
     </div>
     <?php
         $sql="select * from nguoi_dung";    
@@ -46,7 +46,7 @@
             <td><?php echo $row['gioi_tinh']==true?"Nam":"Nữ"?></td>
             <td>
                 <a class="cap-nhat" href="index.php?page_layout=capnhattaikhoan&id=<?php echo $row['id']?>">cập nhật</a>
-                <a class="xoa" href="href="xoataikhoan.php&id=<?php echo $row['id']?>"">xóa</a>
+                <a class="xoa"  href="xoataikhoan.php?id=<?php echo $row['id']?>">xóa</a>
             </td>
         </tr>
         <?php
